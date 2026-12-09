@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev2.KrediPage"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="12"
+                             MaximumWidthRequest="400">
+
+            <Label Text="Kredi Türü"
+                   TextColor="#171717"/>
+
+            <!-- Kullanıcının kredi türünü seçmesini sağlar -->
+            <Picker x:Name="KrediTuruPicker"
+                    Title="Kredi türü seçiniz"
+                    TitleColor="Gray"
+                    TextColor="#171717"
+                    BackgroundColor="#F5F5F5">
+
+                <!-- Seçilebilecek kredi türleri -->
+                <Picker.Items>
+                    <x:String>İhtiyaç Kredisi</x:String>
+                    <x:String>Taşıt Kredisi</x:String>
+                    <x:String>Konut Kredisi</x:String>
+                    <x:String>Ticari Kredi</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Kredi Tutarı (TL)"
+                   TextColor="#171717"/>
+
+            <!-- Kullanıcının kredi tutarını girmesini sağlar -->
+            <Entry x:Name="KrediTutariEntry"
+                   Placeholder="Kredi tutarını giriniz"
+                   Keyboard="Numeric"
+                   TextColor="#171717"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="#F5F5F5"/>
+
+            <Label Text="Yıllık Faiz Oranı (%)"
+                   TextColor="#171717"/>
+
+            <!-- Kullanıcının yıllık faiz oranını girmesini sağlar -->
+            <Entry x:Name="FaizOraniEntry"
+                   Placeholder="Faiz oranını giriniz"
+                   Keyboard="Numeric"
+                   TextColor="#171717"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="#F5F5F5"/>
+
+            <Label Text="Vade (Ay)"
+                   TextColor="#171717"/>
+
+            <!-- Vade sliderını ve değerini yan yana gösterir -->
+            <Grid ColumnDefinitions="*,45"
+                  ColumnSpacing="10">
+
+                <!-- Kullanıcın kredi vadesini ay cinsinden seçmesini sağlar -->
+                <Slider x:Name="VadeSlider"
+                        Minimum="1"
+                        Maximum="120"
+                        Value="12"
+                        MinimumTrackColor="#171717"
+                        MaximumTrackColor="#D4D4D4"
+                        ThumbColor="#171717"/>
+
+                <!-- Slider ile seççilen vade değerini gösterir -->
+                <Label x:Name="VadeLabel"
+                       Grid.Column="1"
+                       Text="12"
+                       TextColor="#171717"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            <!-- Kredi hesaplama işlemini başlatan buton -->
+            <Button x:Name="HesaplaButton"
+                    Text="Hesapla"
+                    BackgroundColor="#171717"
+                    TextColor="White"
+                    CornerRadius="6"/>
+
+            <!-- Hesaplanan aylık taksit, toplam ödeme ve toplam faiz tutarını gösterir -->
+            <Label x:Name="AylikTaksitLabel"
+                   Text="Aylık Taksit: —"
+                   TextColor="#171717"/>
+
+            <Label x:Name="ToplamOdemeLabel"
+                   Text="Toplam Ödeme: —"
+                   TextColor="#171717"/>
+
+            <Label x:Name="ToplamFaizLabel"
+                   Text="Toplam Faiz: —"
+                   TextColor="#171717"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

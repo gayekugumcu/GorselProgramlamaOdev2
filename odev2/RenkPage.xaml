@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev2.RenkPage"
+             Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="18"
+                             MaximumWidthRequest="400">
+
+            <Label x:Name="BaslikLabel"
+                   Text="Renk Seçici"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label x:Name="KirmiziBaslikLabel"
+                   Text="Kırmızı (R)"/>
+
+            <!-- Kırmızı renk değerini ve sliderı yan yana gösterir -->
+            <Grid ColumnDefinitions="*,45"
+                  ColumnSpacing="10">
+
+                <!-- Kırmızı renk değerinin seçilmesini sağlar -->
+                <Slider x:Name="KirmiziSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="255"
+                        MinimumTrackColor="Red"
+                        ThumbColor="Red"
+                        MaximumTrackColor="#CCCCCC"/>
+
+                <!-- Seçilen kırmızı renk değerini gösterir -->
+                <Label x:Name="KirmiziLabel"
+                       Grid.Column="1"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            <Label x:Name="YesilBaslikLabel"
+                   Text="Yeşil (G)"/>
+
+            <Grid ColumnDefinitions="*,45"
+                  ColumnSpacing="10">
+
+                <Slider x:Name="YesilSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="255"
+                        MinimumTrackColor="Green"
+                        ThumbColor="Green"
+                        MaximumTrackColor="#CCCCCC"/>
+
+                <Label x:Name="YesilLabel"
+                       Grid.Column="1"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            <Label x:Name="MaviBaslikLabel"
+                   Text="Mavi (B)"/>
+
+            <Grid ColumnDefinitions="*,45"
+                  ColumnSpacing="10">
+
+                <Slider x:Name="MaviSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="255"
+                        MinimumTrackColor="Blue"
+                        ThumbColor="Blue"
+                        MaximumTrackColor="#CCCCCC"/>
+
+                <Label x:Name="MaviLabel"
+                       Grid.Column="1"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            <!-- Oluşturulan rengin HEX kodunu gösterir -->
+            <Label x:Name="RenkKoduLabel"
+                   Text="#FFFFFF"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Renk kodunun kopyalanmasını sağlar -->
+            <Button x:Name="KopyalaButton"
+                    Text="Kopyala"
+                    BackgroundColor="#171717"
+                    TextColor="White"
+                    CornerRadius="6"/>
+
+            <!-- Rastgele bir renk oluşturulmasını sağlar -->
+            <Button x:Name="RastgeleButton"
+                    Text="Rastgele Renk"
+                    BackgroundColor="#171717"
+                    TextColor="White"
+                    CornerRadius="6"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

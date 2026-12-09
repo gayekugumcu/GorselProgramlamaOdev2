@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev2.VkiPage"
+             Title="Vücut Kitle İndeksi">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             MaximumWidthRequest="400">
+
+            <Label Text="VKİ Hesaplama"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#171717"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Kilo (kg)"
+                   TextColor="#171717"/>
+
+            <!-- Kilo sliderını ve seçilen kilo değerini yan yana gösterir -->
+            <Grid ColumnDefinitions="*,70"
+                  ColumnSpacing="10">
+
+                <!-- Kullanıcının kilosunu seçmesini sağlar -->
+                <Slider x:Name="KiloSlider"
+                        Minimum="20"
+                        Maximum="250"
+                        Value="70"
+                        MinimumTrackColor="#171717"
+                        MaximumTrackColor="#D4D4D4"
+                        ThumbColor="#171717"/>
+
+                <!-- Seçilen kilo değerini ekranda gösterir -->
+                <Label x:Name="KiloLabel"
+                       Grid.Column="1"
+                       Text="70 kg"
+                       TextColor="#171717"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            <Label Text="Boy (cm)"
+                   TextColor="#171717"/>
+            
+            <!-- Boy sliderını ve seçilen boy değerini yan yana gösterir -->
+            <Grid ColumnDefinitions="*,70"
+                  ColumnSpacing="10">
+
+                <!-- Kullanıcının boyunu santimetre cinsinden seçmesini sağlar -->
+                <Slider x:Name="BoySlider"
+                        Minimum="100"
+                        Maximum="220"
+                        Value="170"
+                        MinimumTrackColor="#171717"
+                        MaximumTrackColor="#D4D4D4"
+                        ThumbColor="#171717"/>
+
+                <!-- Seçilen boy değerini ekranda gösterir -->
+                <Label x:Name="BoyLabel"
+                       Grid.Column="1"
+                       Text="170 cm"
+                       TextColor="#171717"
+                       VerticalOptions="Center"/>
+
+            </Grid>
+
+            
+            <Label Text="Vücut Kitle İndeksiniz"
+                   TextColor="#555555"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Hesaplanan vücut kitle indeksi değerini gösterir -->
+            <Label x:Name="VkiLabel"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   TextColor="#171717"
+                   HorizontalTextAlignment="Center"/>
+            
+            <!-- VKİ sonucuna göre kullanıcının kilo durumunu gösterir -->
+            <Label x:Name="DurumLabel"
+                   FontSize="18"
+                   TextColor="#171717"
+                   HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
